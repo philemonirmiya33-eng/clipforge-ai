@@ -202,8 +202,8 @@ class _EditorScreenState extends State<EditorScreen> {
                 min: 0,
                 max: duration > 0 ? duration : 1,
                 values: RangeValues(
-                  _clipStart.clamp(0, duration),
-                  _clipEnd.clamp(0, duration),
+                  _clipStart.clamp(0, duration).toDouble(),
+                  _clipEnd.clamp(0, duration).toDouble(),
                 ),
                 onChanged: (range) => setState(() {
                   _clipStart = range.start;
