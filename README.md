@@ -1,30 +1,68 @@
 # ClipForge AI
 
-AI-assisted Flutter video clipping app for Android.
+ClipForge AI is a Flutter-based Android video editor starter project.
 
-## Starter features
+## Current app capabilities
+
 - Import a local video and preview playback.
 - Select a proposed clip in/out range in the editor UI.
 - Enter or paste caption/subtitle text.
-- Draft starter social descriptions and hashtags.
-- Share the original selected video with Android share targets.
-- Codemagic workflow for analysis, tests, and a release APK.
+- Create editable starter social descriptions and hashtags.
+- Share the original selected video using Android share targets.
 
 ## Not yet implemented
-This starter does **not** render trimmed clips, burn subtitles into video, transcribe speech, detect highlights, or call an AI model. Those require a media-processing pipeline and an AI backend. The social-copy button currently creates a local template, not an AI-generated result.
+
+This repository is an early app starter, not a finished AI video editor. It does **not** currently render trimmed clips, burn subtitles into video, transcribe speech, detect highlights, call an AI model, or publish directly to social networks. The social-copy button creates a local template rather than an AI-generated result.
+
+## Requirements
+
+- Flutter stable (Dart 3.3 or newer).
+- Java 17 for Android builds.
+- Android SDK and Android platform tools.
+- Git access to this repository.
 
 ## Run locally
-1. Install Flutter stable and Android SDK.
-2. Run `flutter pub get`.
-3. Run `flutter run` on an Android device or emulator.
 
-## Build with Codemagic
-1. Add this GitHub repository to Codemagic.
-2. Select the `android-release` workflow from `codemagic.yaml`.
-3. Start a build. The release APK is collected from:
-   `build/app/outputs/flutter-apk/app-release.apk`
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
 
-The workflow builds an unsigned release APK. Configure Android release signing in Codemagic before distributing it through stores.
+## Build an APK with Appcircle
+
+The repository includes `tool/appcircle_prepare.sh` to prepare the Android platform files when the Gradle wrapper is not present, then install dependencies and run static analysis and tests.
+
+1. In Appcircle, create a build profile named **ClipForge AI**.
+2. Select **Android** as the target OS and **Flutter** as the target platform.
+3. Connect this GitHub repository and select the `main` branch.
+4. Create a configuration. In the Config tab, set the Flutter project directory to the repository root (the folder containing `pubspec.yaml`).
+5. Select **Release** as the build mode and **APK** as the output type.
+6. In Workflows, add a **Custom Script** step before **Flutter Build for Android** and run:
+
+   ```bash
+   bash tool/appcircle_prepare.sh
+   ```
+
+7. Keep the **Flutter Build for Android** step after the preparation step. It should use the project root, APK output, and release mode.
+8. Save the configuration and start a build.
+
+For a test APK, Appcircle can build without a release keystore. For store distribution, configure an Android keystore in Appcircle's Signing settings. Never commit keystores, passwords, or API keys to this repository.
+
+See [Appcircle's Flutter Android build guide](https://docs.appcircle.io/build/platform-build-guides/building-flutter-applications).
+
+## Other CI build options
+
+- **GitHub Actions:** workflow at `.github/workflows/android-apk.yml`. Open the repository's Actions tab and run **Build ClipForge AI APK**.
+- **Codemagic:** workflow at `codemagic.yaml`. Select `android-release`.
+
+Both workflows upload or collect `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Secrets and configuration
+
+Copy `.env.example` only as a reference for future integrations. Do not commit real secrets. Add credentials as secret environment variables in Appcircle, GitHub Actions, or Codemagic when backend/API integrations are implemented.
 
 ## Android application ID
+
 `com.clipforge.ai`
