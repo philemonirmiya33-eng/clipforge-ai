@@ -18,7 +18,7 @@ Create a configuration named `Android Release APK`.
 - Project directory: repository root (the directory containing `pubspec.yaml`).
 - Build mode: `Release`.
 - Output type: `APK`.
-- Flutter version: select a stable version compatible with Dart SDK constraint `>=3.3.0 <4.0.0`.
+- Flutter version: select Flutter `3.29.3` (the version pinned in `.fvmrc` and used by the other CI workflows).
 - Java: use Java 17 if the runner exposes a Java version setting.
 
 The Flutter Android build step requires the Flutter project directory and output type. Release is the default build mode.
