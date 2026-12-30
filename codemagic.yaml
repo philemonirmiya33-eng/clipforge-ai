@@ -7,6 +7,8 @@ workflows:
       flutter: stable
       java: 17
     scripts:
+      - name: Generate missing Android wrapper files
+        script: flutter create --platforms=android --org com.clipforge --project-name clipforge_ai .
       - name: Get Flutter packages
         script: flutter pub get
       - name: Analyze Flutter code
